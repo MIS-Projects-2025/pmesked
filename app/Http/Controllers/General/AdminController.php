@@ -62,6 +62,8 @@ class AdminController extends Controller
     {
         $adminEmpIDs = DB::connection('mysql')->table('admin')->pluck('emp_id')->toArray();
 
+        // dd($adminEmpIDs);
+
         $result = $this->datatable->handle(
             $request,
             'masterlist', // connection for employee_masterlist
@@ -79,6 +81,8 @@ class AdminController extends Controller
                 'searchColumns' => ['EMPNAME', 'EMPLOYID', 'JOB_TITLE', 'DEPARTMENT'],
             ]
         );
+
+
 
 
         // FOR CSV EXPORTING

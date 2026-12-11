@@ -47,30 +47,30 @@ class AuthMiddleware
         $dept = $session->emp_dept ?? null;
 
         $allowedRoles = [
-    'superadmin',
-    'admin',
-    'esd',
-    'engineer',
-    'pmtech',
-    'seniortech',
-    'tooling',
-    'toolcrib'
-];
+            'superadmin',
+            'admin',
+            'esd',
+            'engineer',
+            'pmtech',
+            'seniortech',
+            'tooling',
+            'toolcrib'
+        ];
 
-$allowedDepts = [
-    'PPC',
-    'Process Engineering'
-];
+        $allowedDepts = [
+            'PPC',
+            'Process Engineering'
+        ];
 
-if (
-    !in_array($role, $allowedRoles) &&
-    !in_array(trim($dept), $allowedDepts)
-) {
-    session()->forget('auth_token');
-    session()->forget('emp_data');
+        if (
+            !in_array($role, $allowedRoles) &&
+            !in_array(trim($dept), $allowedDepts)
+        ) {
+            session()->forget('auth_token');
+            session()->forget('emp_data');
 
-    return redirect()->route('unauthorized');
-}
+            return redirect()->route('unauthorized');
+        }
 
         return $next($request);
     }
